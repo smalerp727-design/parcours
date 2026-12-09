@@ -398,7 +398,17 @@
   body.wide.no-tab #panel > :not(#ctrl):not(#tabs), body.wide.no-tab #ctrl > :not(#search){display:none !important}
   /* Coach, Communauté, Compte : pas de réglages de parcours */
   body.tab-coach #sumrow, body.tab-compte #sumrow, body.tab-coach #ctrl > :not(#search), body.tab-compte #ctrl > :not(#search), body.tab-coach #info, body.tab-compte #info, body.tab-coach #destChip, body.tab-compte #destChip{display:none !important}
-  #compte{flex:1;min-height:0;overflow-y:auto;padding:8px 2px 12px}
+  #compte{flex:1;min-height:0;overflow-y:auto;margin:8px -14px 0;padding:10px 14px 12px}
+  /* Même rendu que la Communauté : fond gris, cartes blanches */
+  #list, #sugg, #coach, #compte{background:var(--n1);box-shadow:inset 0 7px 6px -7px rgba(0,0,0,.14)}
+  #list{padding-top:10px}
+  #sugg, #coach{padding-top:10px}
+  body.wide #panel{overflow:hidden}
+  .sogh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .sogh .kgrp{margin:0}
+  .somine{margin:0}
+  .sofol.sodel{background:var(--bg);color:var(--mu);border-color:var(--bd)}
+  .sofol.sodel.sure{color:#b91c1c;border-color:#fca5a5}
   .cpro{display:flex;align-items:center;gap:12px}
   .cpro > div{flex:1;min-width:0}
   .cpro b{display:block;font-size:16px}
@@ -1009,7 +1019,7 @@
   body.wide #social{left:calc(12px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));bottom:12px;right:auto;width:min(480px, calc(100% - 100px - var(--rail-w, 58px)));border-radius:18px;box-shadow:0 2px 12px rgba(0,0,0,.2);transform:translateX(calc(-100% - 30px))}
   body.wide #social.open{transform:none}
   body.wide #social #soGrab, body.wide #social .soh{display:none}
-  body.wide .sotop{border-radius:18px 18px 0 0;overflow:hidden}
+  body.wide .sotop{border-radius:0 18px 0 0;overflow:hidden}
   .sotop #pills{position:static !important;transform:none !important;width:auto;display:flex !important;box-shadow:none;border-radius:0;padding:8px 8px 4px;background:var(--bg)}
   .sotop #pills .tclose{display:flex;flex:0 0 34px !important;align-items:center;justify-content:center;border:none;background:none;border-radius:50%;color:var(--mu);font-size:16px !important;cursor:pointer;padding:0 !important}
   body.wide #soFab{right:auto;left:calc(22px + env(safe-area-inset-left) + var(--rail-w, 58px) + min(480px, 100vw - 100px - var(--rail-w, 58px)) - 74px);bottom:28px}
@@ -1077,7 +1087,7 @@
   <div class="sotop">
     <div id="soGrab" title="Glisser vers le bas pour réduire" role="button" aria-label="Réduire la Communauté"></div>
     <header class="soh"><b>👥 Communauté</b></header>
-    <nav class="sotabs"><button data-s="fil"><span id="soFeedIco"></span><span id="soFeedLbl">Pour toi</span><i class="sochev" id="soFeedChev" aria-label="Choisir le fil"></i></button><button data-s="msg"><span class="soico-msg"></span>Messages</button><button data-s="grp"><span class="soico-grp"></span>Groupes</button></nav>
+    <nav class="sotabs"><button data-s="fil"><span id="soFeedIco"></span><span id="soFeedLbl">Pour toi</span><i class="sochev" id="soFeedChev" aria-label="Choisir le fil"></i></button><button data-s="mine"><span class="soico-mine"></span>Mes posts</button><button data-s="msg"><span class="soico-msg"></span>Messages</button></nav>
   </div>
   <div id="soBody"></div>
   <button id="soSearch" class="sosearch" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><span>Rechercher dans la communauté…</span></button>
@@ -6032,12 +6042,17 @@ function soOpenRoute(p){
 function soPostCard(p){
   const who = p.who === 'me' ? { nom:'Toi', bio:'' } : SO_PEOPLE[p.who];
   const d = mk('article', 'sopost');
-  d.innerHTML = '<header>' + soAvatar(p.who) + '<div><b><span></span>' + (who.creator ? ' <span class="socr">Créateur</span>' : '') + '</b><small></small></div>' + (p.who !== 'me' ? '<button class="sofol"></button>' : '') + '</header>' +
+  d.innerHTML = '<header>' + soAvatar(p.who) + '<div><b><span></span>' + (who.creator ? ' <span class="socr">Créateur</span>' : '') + '</b><small></small></div>' + (p.who !== 'me' ? '<button class="sofol"></button>' : '<button class="sofol sodel" title="Supprimer la publication">🗑</button>') + '</header>' +
     '<p class="sotxt"></p><div class="sostats"></div><div class="somapw"></div>' +
     '<div class="sobtns"><button class="sol"></button><button class="soc">💬 ' + (p.com || 0) + '</button><button class="sov">' + ITI_SVG + 'Voir le circuit</button><button class="sos" title="Partager">' + SHARE_SVG + '</button></div>';
   d.querySelector('header b span').textContent = who.nom;
   d.querySelector('header small').textContent = ACT[p.act] + ' · ' + soWhen(p.t) + (p.done && isoDay(p.done) !== isoDay(new Date(p.t)) ? ' · séance du ' + fmtD(p.done) : '');
-  const fol = d.querySelector('.sofol');
+  const del = d.querySelector('.sodel');
+  if(del) del.onclick = () => {
+    if(!del.classList.contains('sure')){ del.classList.add('sure'); del.textContent = 'Supprimer ?'; setTimeout(() => { if(del.isConnected){ del.classList.remove('sure'); del.textContent = '🗑'; } }, 3000); return; }
+    social.posts = social.posts.filter(x => x.id !== p.id); soSave(); renderSocialKeep(); msg('Publication supprimée.');
+  };
+  const fol = d.querySelector('.sofol:not(.sodel)');
   if(fol){ const on = soIsFollowed(p.who); fol.classList.toggle('on', on); fol.textContent = on ? 'Suivi ✓' : 'Suivre'; fol.onclick = () => soToggleFollow(p.who); }
   // texte avec #tags cliquables
   p.txt.split(/(#[\p{L}\d_]+)/u).forEach(part => {
@@ -6141,7 +6156,7 @@ function soNewPost(pre){
       p = { act:c.mode || st.mode, km, min:Math.round(km / (cfg.speeds[c.mode] || 5) * 60), dplus:c.up || 0, txt:txt || c.name, pts:c.coords.map(q => [q[1], q[0]]) };
     }
     social.posts.unshift(Object.assign(p, { id:'p' + Date.now().toString(36), who:'me', t:Date.now(), stats, likes:0, com:0 }));
-    soSave(); soView = 'fil'; soFilter = null; renderSocial(); $('soBody').scrollTop = 0; msg('✓ Publication ajoutée à ton fil.');
+    soSave(); soView = 'mine'; soFilter = null; renderSocial(); $('soBody').scrollTop = 0; msg('✓ Publication ajoutée : retrouve-la dans « Mes posts ».');
   };
   box.appendChild(f);
   fill();
@@ -6194,6 +6209,7 @@ const SO_IC = {
   pourtoi:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2.5l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2zM18 13l1 2.7 2.7 1-2.7 1L18 20.5l-1-2.8-2.7-1 2.7-1z"/></svg>',
   suivis:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-2.7 0-8 1.34-8 4v2h16v-2c0-2.66-5.3-4-8-4zm7.6-1.6l-2.3-2.3-1.4 1.4 3.7 3.7 6.1-6.1-1.4-1.4z"/></svg>',
   msg:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM7 9h10v2H7zm0-3h10v2H7zm0 6h7v2H7z"/></svg>',
+  mine:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>',
   grp:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13zm8 0c-.29 0-.62.02-.97.05A4.2 4.2 0 0 1 17 16.5V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>',
   chev:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>'
 };
@@ -6212,7 +6228,7 @@ function syncSoTabs(){
   $('soFeedLbl').textContent = SO_FEEDS[soFeed()].lbl;
   $('soFeedChev').innerHTML = SO_IC.chev;
   document.querySelector('#social .soico-msg').innerHTML = SO_IC.msg;
-  document.querySelector('#social .soico-grp').innerHTML = SO_IC.grp;
+  document.querySelector('#social .soico-mine').innerHTML = SO_IC.mine;
 }
 // Petit menu sous « Pour toi / Suivis »
 function soFeedMenu(){
@@ -6301,7 +6317,7 @@ function soRenderFind(box){
         const joined = mine.includes(g), r = mk('button', 'soconv', '<span class="soav grp">' + ICO[g.act] + '</span><div><b></b><small></small></div><em></em>');
         r.querySelector('b').textContent = g.nom; r.querySelector('small').textContent = (joined ? (g.members.length + 1) : g.count) + ' membres' + (g.next ? ' · ' + g.next : '');
         r.querySelector('em').textContent = joined ? 'Ouvrir ›' : 'Voir ›';
-        r.onclick = () => { soFind = null; if(joined) soChat(g); else { soView = 'grp'; renderSocial(); } };
+        r.onclick = () => { soFind = null; if(joined) soChat(g); else { soView = 'msg'; renderSocial(); } };
         R.appendChild(r);
       });
     }
@@ -6353,27 +6369,37 @@ function renderSocial(){
       else box.appendChild(mk('p', 'sg-msg', 'Tu as tout vu 🎉'));
     }
   }
+  if(soView === 'mine'){
+    const mine = social.posts.filter(p => p.who === 'me').sort((a, b) => b.t - a.t);
+    const likes = mine.reduce((a, p) => a + (p.likes || 0), 0), km = mine.reduce((a, p) => a + (p.km || 0), 0);
+    const hd = mk('div', 'cc somine', '<div class="sostats n3"><span><small>Publications</small><b></b></span><span><small>J\'aime reçus</small><b></b></span><span><small>Distance partagée</small><b></b></span></div>');
+    const B = hd.querySelectorAll('b'); B[0].textContent = mine.length; B[1].textContent = likes; B[2].textContent = r1(km) + ' km';
+    box.appendChild(hd);
+    if(!mine.length){
+      box.appendChild(mk('p', 'empty', 'Tu n\'as encore rien publié.<br>Partage une de tes sorties avec le bouton ＋.'));
+      const nb = mk('button', 'sonewb', '＋ Publier une activité'); nb.onclick = () => soNewPost(); box.appendChild(nb);
+    }
+    mine.forEach(p => box.appendChild(soPostCard(p)));
+  }
   if(soView === 'msg'){
-    social.convs.slice().sort((a, b) => (b.msgs.at(-1) || {}).t - (a.msgs.at(-1) || {}).t).forEach(c => {
+    // Conversations privées puis groupes, tout au même endroit
+    const priv = social.convs.filter(c => !c.group).sort((a, b) => (b.msgs.at(-1) || {}).t - (a.msgs.at(-1) || {}).t);
+    const grps = social.convs.filter(c => c.group).sort((a, b) => (b.msgs.at(-1) || {}).t - (a.msgs.at(-1) || {}).t);
+    const row = c => {
       const last = c.msgs[c.msgs.length - 1] || {}, r = mk('button', 'soconv', (c.group ? '<span class="soav grp">' + ICO[c.act] + '</span>' : soAvatar(c.who)) + '<div><b></b><small></small></div><em></em>');
-      r.querySelector('b').textContent = c.nom + (c.group ? ' · groupe' : '');
+      r.querySelector('b').textContent = c.nom;
       r.querySelector('small').textContent = (last.from === 'me' ? 'Toi : ' : c.group && SO_PEOPLE[last.from] ? SO_PEOPLE[last.from].nom + ' : ' : '') + (last.txt || '');
       r.querySelector('em').textContent = last.t ? soWhen(last.t) : '';
       r.onclick = () => soChat(c);
-      box.appendChild(r);
-    });
-    const cr = mk('p', 'ccsub', 'Les conversations privées avec d\'autres membres arriveront avec les comptes. En attendant, crée un groupe dans l\'onglet Groupes.');
-    box.appendChild(cr);
-  }
-  if(soView === 'grp'){
-    const nb = mk('button', 'sonewb', '＋ Créer un groupe'); nb.onclick = soNewGroup; box.appendChild(nb);
-    const mine = social.convs.filter(c => c.group);
-    box.appendChild(mk('p', 'kgrp', 'Mes groupes'));
-    mine.forEach(c => {
-      const r = mk('button', 'soconv', '<span class="soav grp">' + ICO[c.act] + '</span><div><b></b><small></small></div><em>›</em>');
-      r.querySelector('b').textContent = c.nom; r.querySelector('small').textContent = (c.members.length + 1) + ' membres' + (c.next ? ' · ' + c.next : '');
-      r.onclick = () => soChat(c); box.appendChild(r);
-    });
+      return r;
+    };
+    box.appendChild(mk('p', 'kgrp', 'Conversations'));
+    priv.forEach(c => box.appendChild(row(c)));
+    if(!priv.length) box.appendChild(mk('p', 'ccsub', 'Aucune conversation pour l\'instant.'));
+    box.appendChild(mk('p', 'ccsub', 'Les conversations privées avec d\'autres membres arriveront avec les comptes.'));
+    const gh = mk('div', 'sogh', '<p class="kgrp">Mes groupes</p>'); const nb = mk('button', 'sgDet', '＋ Créer un groupe'); nb.onclick = soNewGroup; gh.appendChild(nb); box.appendChild(gh);
+    grps.forEach(c => { const r = row(c); r.querySelector('b').textContent = c.nom + ' · ' + (c.members.length + 1) + ' membres'; box.appendChild(r); });
+    if(!grps.length) box.appendChild(mk('p', 'ccsub', 'Tu n\'es dans aucun groupe : crée le tien ou rejoins-en un ci-dessous.'));
     const sug = social.groupsSugg.filter(g => !social.convs.some(c => c.id === g.id));
     if(sug.length){
       box.appendChild(mk('p', 'kgrp', 'Groupes à découvrir'));
@@ -6405,7 +6431,7 @@ function closeSocial(keep){
   else setTimeout(() => { if(!$('social').classList.contains('open')){ $('social').hidden = true; placePills(); } }, 300);
   if(!keep) setTab(soPrevTab || null);
 }
-const SO_ORDER = ['fil', 'msg', 'grp'];
+const SO_ORDER = ['fil', 'mine', 'msg'];
 function soGo(v, dir){
   if(v === soView && !soConv && !soFind) return;
   soView = v; soConv = null; soFind = null; if(v !== 'fil') soFilter = null;
