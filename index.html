@@ -405,6 +405,14 @@
   #sugg, #coach{padding-top:10px}
   body.wide #panel{overflow:hidden}
   .sogh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .tmode.t4{grid-template-columns:repeat(4,1fr)}
+  #voiceTest{align-self:flex-start;order:0;margin:4px 0 0;padding:8px 14px}
+  .mchoice{display:flex;flex-direction:column;gap:10px;margin:6px 0 10px}
+  .mchoice button{display:flex;align-items:center;gap:14px;text-align:left;border:1px solid var(--bd);background:var(--bg);border-radius:14px;padding:14px;cursor:pointer;color:var(--tx);font:inherit}
+  .mchoice button span{font-size:30px;flex:none}
+  .mchoice button b{display:block;font-size:16px;margin-bottom:2px}
+  .mchoice button small{display:block;color:var(--mu);font-size:13px;line-height:1.35;margin:0}
+  @media (hover:hover){ .mchoice button:hover{border-color:var(--c);background:var(--sel-bg)} }
   .sonm{display:flex;flex-direction:column;gap:8px}
   .sonm input, .sonm textarea{width:100%;font:15px system-ui,sans-serif;padding:9px 11px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
   .sonmto{display:flex;flex-wrap:wrap;gap:6px}
@@ -439,13 +447,13 @@
   .cback svg{width:24px;height:24px;fill:var(--tx)}
   @media (hover:hover){ .cback:hover{background:var(--hov-bg)} }
   .cbody{display:flex;flex-direction:column;gap:8px}
-  .csec{display:flex;flex-direction:column;gap:6px;padding:0 4px}
-  .csec .kgrp{margin:10px 0 2px}
-  .csec label.sw{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:10px;color:var(--tx);font-size:15px;cursor:pointer}
-  .csec label.sw small{display:block;color:var(--mu);font-size:12px}
-  .csec .speeds small{display:block;color:var(--mu);font-size:12px;margin-bottom:4px}
-  .csec .speeds input{width:100%;font-size:16px;padding:9px 10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx)}
-  .csec .credits{margin-top:14px}
+  .cset{display:flex;flex-direction:column;gap:6px;padding:0 4px}
+  .cset .kgrp{margin:10px 0 2px}
+  .cset label.sw{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:10px;color:var(--tx);font-size:15px;cursor:pointer}
+  .cset label.sw small{display:block;color:var(--mu);font-size:12px}
+  .cset .speeds small{display:block;color:var(--mu);font-size:12px;margin-bottom:4px}
+  .cset .speeds input{width:100%;font-size:16px;padding:9px 10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx)}
+  .cset .credits{margin-top:14px}
   #compte .cbody #savedList{display:flex;flex-direction:column;gap:6px}
   /* PC : la page s'ouvre à côté du menu */
   body.cwide #panel{width:782px !important}
@@ -1252,13 +1260,13 @@
 </div>
 
 <div id="cfg" class="hidden" hidden>
-  <section class="csec" data-p="theme">
+  <section class="cset" data-p="theme">
     <p class="kgrp">Couleur</p>
     <div id="themes"></div>
     <p class="kgrp">Apparence</p>
     <div id="themeMode" class="tmode"><button data-m="clair">☀️ Clair</button><button data-m="sombre">🌙 Sombre</button><button data-m="auto">🌓 Auto</button></div>
   </section>
-  <section class="csec" data-p="reglages">
+  <section class="cset" data-p="reglages">
     <p class="kgrp">Style de carte</p>
     <div id="styles"></div>
     <p class="kgrp">Photos sur la carte</p>
@@ -1266,6 +1274,12 @@
     <label class="sw"><input type="checkbox" id="optMine"><span>Mes photos et vidéos<small>ajoutées avec le bouton 📷+</small></span></label>
     <p class="kgrp">Liste des parcours</p>
     <label class="sw"><input type="checkbox" id="optNoConfirm"><span>Effacer sans confirmation<small>le bouton 🗑 efface la liste dès le 1er appui</small></span></label>
+    <p class="kgrp">Voix IA (guidage)</p>
+    <label class="sw"><input type="checkbox" id="optDirs"><span>Indications de direction<small>« Dans 100 m, tourne à gauche… » en mode sport et en mode balade</small></span></label>
+    <p class="ccsub">Annonces en mode sport : distance, allure et encouragements</p>
+    <div id="voiceFreq" class="tmode t4"><button data-v="souvent">Souvent</button><button data-v="parfois">Parfois</button><button data-v="rarement">Rarement</button><button data-v="jamais">Jamais</button></div>
+    <p class="ccsub">Le rythme s'adapte tout seul : par exemple tous les kilomètres en course, tous les 5 km à vélo, ou au moins toutes les 5 à 20 minutes.</p>
+    <button id="voiceTest" class="sgDet" type="button">🔊 Tester la voix</button>
     <p class="kgrp">Vitesses moyennes (km/h)</p>
     <p class="ccsub">Servent à convertir une durée en distance.</p>
     <div class="speeds">
@@ -1278,10 +1292,21 @@
       altitudes <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (Copernicus DEM) · lieux et photos Wikipédia, Wikimedia Commons, Panoramax ·
       recherche Photon · fonds Esri, OpenTopoMap, CyclOSM · affichage Leaflet.</div>
   </section>
-  <section class="csec" data-p="demo">
+  <section class="cset" data-p="demo">
     <p class="ccsub">Des profils fictifs pour essayer le Coach avec 4 semaines de séances déjà faites. Ton vrai profil est mis de côté et revient quand tu quittes le test.</p>
     <div id="demoList"></div>
   </section>
+</div>
+
+<div id="modeModal" class="modal hidden">
+  <div class="card">
+    <h2>Comment veux-tu faire ce parcours&nbsp;?</h2>
+    <div class="mchoice">
+      <button id="modeSport" type="button"><span>🏅</span><div><b>Mode sport</b><small>Distance, allure et encouragements à la voix, plus les directions si elles sont activées.</small></div></button>
+      <button id="modeBalade" type="button"><span>🚶</span><div><b>Mode balade</b><small>Seulement les indications de direction, sans chrono à la voix.</small></div></button>
+    </div>
+    <p class="ccsub">Réglages de la voix : Compte › Réglages › Voix IA.</p>
+  </div>
 </div>
 
 <div id="rateModal" class="modal hidden">
@@ -1786,9 +1811,18 @@ function roadNames(r){
 const DIRS = ['nord', 'nord-est', 'est', 'sud-est', 'sud', 'sud-ouest', 'ouest', 'nord-ouest'];
 const dirOf = brg => DIRS[Math.round((((brg % 360) + 360) % 360) / 45) % 8];
 
+function turnsOf(r){
+  const out = [];
+  (r.legs || []).forEach(l => (l.steps || []).forEach(s => {
+    const m = s.maneuver || {};
+    if(!m.location || m.type === 'depart' || m.type === 'arrive') return;
+    out.push({ ll:[m.location[1], m.location[0]], type:m.type, mod:m.modifier || '', name:s.name || '', exit:m.exit || 0 });
+  }));
+  return out;
+}
 function makeCandidate(r, coords, extra){
   return Object.assign({ geometry:{ type:'LineString', coordinates:coords }, distance:lengthOf(coords),
-    overlap:overlapOf(coords), names:roadNames(r), lm:[] }, extra);
+    overlap:overlapOf(coords), names:roadNames(r), lm:[], turns:turnsOf(r) }, extra);
 }
 function scoreOf(c, target){
   if(c.kind === 'dest') return c.distance;
@@ -1807,12 +1841,46 @@ function tolerance(target){
 }
 const fits = (c, target) => Math.abs(c.distance - target) <= tolerance(target);
 
+// Un point de passage tombé dans une cour ou une allée crée un petit crochet : on le ramène sur le chemin principal
+function detourAt(C, wpLoc){
+  const P = C.map(llOf), arc = cumul(P);
+  let wi = 0, bd = Infinity;
+  P.forEach((p, i) => { const d = hav(p, wpLoc); if(d < bd){ bd = d; wi = i; } });
+  const cands = [];
+  for(let a = wi; a >= 0 && arc[wi] - arc[a] <= 700; a--){
+    if(arc[wi] - arc[a] < 30) continue;
+    for(let b = wi; b < P.length && arc[b] - arc[wi] <= 700; b++){
+      if(arc[b] - arc[wi] < 30) continue;
+      const path = arc[b] - arc[a], chord = hav(P[a], P[b]), gain = path - chord;
+      if(path > 1.8 * chord + 60 && gain > 90) cands.push({ a, b, gain, path });
+    }
+  }
+  if(!cands.length) return null;
+  const g = Math.max(...cands.map(c => c.gain));
+  const best = cands.filter(c => c.gain >= 0.9 * g).sort((x, y) => x.path - y.path)[0];   // le crochet au plus près
+  return P[best.a];
+}
+async function routeSmooth(base, pts){
+  let j = await route(base, pts);
+  for(let pass = 0; pass < 2; pass++){
+    const C = j.routes[0].geometry.coordinates, wp = j.waypoints || [], np = pts.slice();
+    let changed = false;
+    for(let k = 1; k < wp.length - 1 && k < np.length - 1; k++){
+      if(!wp[k] || !wp[k].location) continue;
+      const fix = detourAt(C, llOf(wp[k].location));
+      if(fix){ np[k] = fix; changed = true; }
+    }
+    if(!changed) break;
+    try{ const j2 = await route(base, np); if(j2.routes[0].distance > 0.6 * j.routes[0].distance){ j = j2; pts = np; } else break; }catch(e){ break; }
+  }
+  return j;
+}
 async function buildCandidate(base, kind, brg0, target, learn){
   let factor = learn.factor, brg = brg0, best = null;
   for(let i = 0; i < 3; i++){
     const req = target * factor;
     const pts = kind === 'boucle' ? loopPoints(start, req, brg) : [start, destPoint(start, req, brg)];
-    const j = await route(base, pts);
+    const j = kind === 'boucle' ? await routeSmooth(base, pts) : await route(base, pts);
     const r = j.routes[0];
     const coords = kind === 'boucle' ? cleanLoop(r.geometry.coordinates) : r.geometry.coordinates;
     const wp = j.waypoints || [];
@@ -3044,11 +3112,12 @@ function gmapsUrl(c){
   return 'https://www.google.com/maps/dir/?api=1&origin=' + f(co[0]) + '&destination=' + f(co[co.length - 1]) +
     '&waypoints=' + encodeURIComponent(pts.map(f).join('|')) + '&travelmode=' + (st.mode === 'velo' ? 'bicycling' : 'walking');
 }
-function startNav(){
+function startNav(mode){
   if(!selected) return;
   const co = selected.geometry.coordinates;
-  nav = { c:selected, line:co.map(llOf), arc:cumul(co), idx:0, t0:Date.now(), follow:true, done:false };
+  nav = { c:selected, line:co.map(llOf), arc:cumul(co), idx:0, t0:Date.now(), follow:true, done:false, mode:mode || 'balade' };
   nav.total = nav.arc[nav.arc.length - 1];
+  voiceStart();
   document.body.classList.add('nav');
   $('navMaps').href = gmapsUrl(selected);
   doneLine = L.polyline([], { color:'#94a3b8', weight:6, opacity:.9, interactive:false }).addTo(map);
@@ -3081,6 +3150,7 @@ function stopNav(){
     }
   }
   nav = null;
+  try{ speechSynthesis.cancel(); }catch(e){}
   document.body.classList.remove('nav');
   if(doneLine){ map.removeLayer(doneLine); doneLine = null; }
   if(wakeLock){ try{ wakeLock.release(); }catch(e){} wakeLock = null; }
@@ -3093,10 +3163,103 @@ function stopNav(){
     if(coach && ride.dist > 0.3 && ride.duree >= 3) openLog(Object.assign(ride, { fromNav:true, runId:run.id }));   // suivi du Coach
   });
 }
+/* ---------- Voix IA : directions (sport et balade) + annonces sport (distance, allure, encouragements) ---------- */
+cfg.voice = Object.assign({ dirs:true, sport:'parfois' }, cfg.voice || {});
+function say(t, urgent){
+  try{
+    if(!('speechSynthesis' in window)) return;
+    if(urgent) speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = 1.02;
+    const v = speechSynthesis.getVoices().find(x => /^fr/i.test(x.lang)); if(v) u.voice = v;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+const MOTIV = ['Continue comme ça, c\'est parfait !', 'Belle régularité, garde ce rythme.', 'Tu gères, reste détendu.', 'Pense à bien respirer, tout va bien.', 'Chaque pas compte, bravo !', 'Super effort, on lâche rien !', 'Relâche les épaules, ça roule.'];
+const VSTEP = { course:[1, 2, 5], marche:[0.5, 1, 2], velo:[2, 5, 10] }, VTIME = [5, 10, 20];
+function turnPhrase(t){
+  const side = /left/.test(t.mod) ? 'à gauche' : /right/.test(t.mod) ? 'à droite' : '';
+  const on = t.name ? ' sur ' + t.name : '';
+  if(t.type === 'roundabout' || t.type === 'rotary' || t.type === 'exit roundabout') return 'Au rond-point, prends la ' + (t.exit === 1 ? 'première' : (t.exit || 1) + 'e') + ' sortie' + on;
+  if(t.mod === 'uturn') return 'Fais demi-tour' + on;
+  if(/slight/.test(t.mod)) return 'Prends légèrement ' + side + on;
+  if(/sharp/.test(t.mod)) return 'Tourne franchement ' + side + on;
+  if(side) return 'Tourne ' + side + on;
+  return 'Continue tout droit' + on;
+}
+const TURN_ICO = t => /uturn/.test(t.mod) ? '↶' : /left/.test(t.mod) ? '↰' : /right/.test(t.mod) ? '↱' : t.type === 'roundabout' ? '⟳' : '↑';
+function voiceStart(){
+  const V = cfg.voice, L_ = nav.line, A = nav.arc;
+  // Virages placés sur le tracé, et vérifiés avec la forme réelle du tracé (les crochets retirés ne sont pas annoncés)
+  const brgAt = (i, d) => { let j = i; while(j > 0 && j < L_.length - 1 && Math.abs(A[j] - A[i]) < 20) j += d; return bearingOf(d < 0 ? L_[j] : L_[i], d < 0 ? L_[i] : L_[j]); };
+  let from = 0; nav.turns = [];
+  (nav.c.turns || []).forEach(t => {
+    let bi = -1, bd = 25;
+    for(let i = from; i < L_.length; i++){ const d = hav(L_[i], t.ll); if(d < bd){ bd = d; bi = i; } if(bi >= 0 && A[i] - A[bi] > 80) break; }
+    if(bi < 0) return;
+    from = bi;
+    const delta = ((brgAt(bi, 1) - brgAt(bi, -1) + 540) % 360) - 180;
+    const round = /roundabout|rotary/.test(t.type);
+    if(!round && Math.abs(delta) < 28) return;               // en fait tout droit : rien à dire
+    if(!round){ const a = Math.abs(delta); t.mod = a > 150 ? 'uturn' : (a > 110 ? 'sharp ' : a < 50 ? 'slight ' : '') + (delta < 0 ? 'left' : 'right'); }
+    nav.turns.push(Object.assign({}, t, { at:A[bi], pre:false, now:false }));
+  });
+  nav.v = { lastStep:0, lastT:Date.now(), half:false };
+  const first = nav.turns[0];
+  if(V.dirs || (nav.mode === 'sport' && V.sport !== 'jamais'))
+    say(nav.mode === 'sport' ? 'C\'est parti pour ' + fmtKm(nav.total).replace(' km', ' kilomètres') + '. Bonne séance !' : 'C\'est parti, bonne balade !', true);
+  if(V.dirs && first && first.at < 120){ first.pre = true; }
+}
+function voiceTick(off){
+  const V = cfg.voice, done = nav.arc[nav.idx], act = st.mode;
+  let tip = null;
+  // Directions
+  if(nav.turns && !off){
+    const nx = nav.turns.find(t => t.at > done - 10);
+    if(nx){
+      const dist = nx.at - done, pre = act === 'velo' ? 220 : 130, now = act === 'velo' ? 40 : 22;
+      if(dist <= Math.max(pre, 200)) tip = TURN_ICO(nx) + '\u00a0' + (dist > now ? Math.round(dist / 10) * 10 + '\u00a0m · ' : '') + turnPhrase(nx);
+      if(V.dirs){
+        if(!nx.pre && dist <= pre && dist > now + 15){ nx.pre = true; say('Dans ' + Math.round(dist / 10) * 10 + ' mètres, ' + turnPhrase(nx).replace(/^./, c => c.toLowerCase())); }
+        else if(!nx.now && dist <= now){ nx.now = nx.pre = true; say(turnPhrase(nx).replace(/ sur .*/, ''), true); }
+      }
+    }
+  }
+  // Annonces sport
+  if(nav.mode === 'sport' && V.sport !== 'jamais' && done > 100){
+    const k = { souvent:0, parfois:1, rarement:2 }[V.sport] ?? 1;
+    const stepKm = (VSTEP[act] || VSTEP.course)[k], el = (Date.now() - nav.t0) / 60000;
+    const n = Math.floor(done / 1000 / stepKm), byT = (Date.now() - nav.v.lastT) / 60000 >= VTIME[k];
+    if(n > nav.v.lastStep || byT){
+      nav.v.lastStep = Math.max(n, nav.v.lastStep); nav.v.lastT = Date.now();
+      const kmh = done / 1000 / (el / 60), left = nav.total - done;
+      const km = d => { if(d < 950) return Math.round(d / 10) * 10 + ' mètres'; const v = Math.round(d / 100) / 10; return String(v).replace('.', ',') + (v >= 2 ? ' kilomètres' : ' kilomètre'); };
+      const mn = 60 / kmh, mi = Math.floor(mn), se = Math.round((mn - mi) * 60);
+      const pace = act === 'course' ? 'Allure moyenne : ' + mi + ' minutes' + (se ? ' ' + se : '') + ' par kilomètre' : 'Vitesse moyenne : ' + Math.round(kmh) + ' kilomètres heure';
+      say(km(done) + (done >= 1950 || done < 950 ? ' parcourus en ' : ' parcouru en ') + Math.round(el) + ' minutes. ' + (kmh > 0.5 ? pace + '. ' : '') + 'Encore ' + km(left) + '. ' + MOTIV[Math.floor(Math.random() * MOTIV.length)]);
+    }
+    if(!nav.v.half && done >= nav.total / 2 && nav.total > 1500){ nav.v.half = true; say('Mi-parcours ! ' + MOTIV[Math.floor(Math.random() * MOTIV.length)]); }
+  }
+  return tip;
+}
+function voiceEnd(){
+  const V = cfg.voice;
+  if(V.dirs || (nav.mode === 'sport' && V.sport !== 'jamais')){
+    const el = Math.round((Date.now() - nav.t0) / 60000);
+    say(nav.mode === 'sport' ? 'Parcours terminé en ' + el + ' minutes. Bravo, super séance !' : 'Tu es arrivé. Bonne fin de balade !', true);
+  }
+}
+function syncVoiceUI(){
+  $('optDirs').checked = !!cfg.voice.dirs;
+  document.querySelectorAll('#voiceFreq button').forEach(b => b.classList.toggle('on', b.dataset.v === cfg.voice.sport));
+}
+$('optDirs').onchange = () => { cfg.voice.dirs = $('optDirs').checked; store.set('cfg', cfg); };
+document.querySelectorAll('#voiceFreq button').forEach(b => b.onclick = () => { cfg.voice.sport = b.dataset.v; store.set('cfg', cfg); syncVoiceUI(); });
+$('voiceTest').onclick = () => say('Dans 100 mètres, tourne à gauche sur la rue de la République. ' + (cfg.voice.sport !== 'jamais' ? '2 kilomètres parcourus en 12 minutes. Continue comme ça !' : ''), true);
+syncVoiceUI();
 function navBar(main){
   const el = Math.round((Date.now() - nav.t0) / 60000), done = nav.arc[nav.idx], left = Math.max(0, nav.total - done);
   $('navMain').textContent = main || (fmtKm(left).replace(' ', '\u00a0') + '\u00a0restants\u00a0· ≈\u00a0' + fmtMin(left / 1000 / speed() * 60).replace(/ /g, '\u00a0'));
-  $('navSub').textContent = '⏱\u00a0' + fmtMin(el) + ' · ' + fmtKm(done).replace(' ', '\u00a0') + '\u00a0parcourus';
+  $('navSub').textContent = (nav.mode === 'sport' ? '🏅 Sport · ' : '🚶 Balade · ') + '⏱\u00a0' + fmtMin(el) + ' · ' + fmtKm(done).replace(' ', '\u00a0') + '\u00a0parcourus';
   $('navProg').style.width = Math.min(100, done / nav.total * 100) + '%';
 }
 function navUpdate(ll){
@@ -3116,8 +3279,9 @@ function navUpdate(ll){
   $('navAlert').hidden = !off;
   if(off) $('navAlert').textContent = '⚠️ Tu t\'éloignes du parcours (' + fmtKm(best) + ')';
   const left = nav.total - nav.arc[nav.idx];
-  if(left < 40 && nav.idx > L_.length * 0.7 && !nav.done){ nav.done = true; }
-  navBar(nav.done ? '🎉 Parcours terminé !' : null);
+  if(left < 40 && nav.idx > L_.length * 0.7 && !nav.done){ nav.done = true; voiceEnd(); }
+  const tip = nav.done ? null : voiceTick(off);
+  navBar(nav.done ? '🎉 Parcours terminé !' : tip);
   if(nav.follow) map.panTo(ll, { animate:true });
 }
 map.on('dragstart', () => { if(nav) nav.follow = false; });   // on déplace la carte : on arrête de suivre
@@ -3241,7 +3405,7 @@ async function computePlan(){
     const j = await route(PROFILES[st.mode], pts);
     if(run !== plan.run) return;
     const r = j.routes[0];
-    const c = makeCandidate(r, r.geometry.coordinates, { kind: loopPlan() ? 'boucle' : 'dest', brg:0, plan:true,
+    const c = makeCandidate(r, r.geometry.coordinates, { kind: loopPlan() ? 'boucle' : 'dest', brg:0, plan:true, fromSugg:tab === 'sugg',
       planNames: [plan.start.name].concat(plan.steps.map(s => s.name), [loopPlan() ? 'retour' : plan.end.name]) });
     plan.cand = c;
     genRun++; lastGenKey = ''; candidates = [c]; userPicked = true;
@@ -3471,7 +3635,16 @@ $('btnHere').onclick = () => {
 };
 
 setInterval(() => { if(nav && !nav.done) navBar(); }, 30000);
-$('btnStart').onclick = startNav;
+$('btnStart').onclick = () => {
+  if(!selected) return;
+  // Coach → sport ; Suggestions → balade ; sinon on demande
+  if(pendingSess) return startNav('sport');
+  if(selected.fromSugg || selected.places) return startNav('balade');
+  $('modeModal').classList.remove('hidden');
+};
+$('modeSport').onclick = () => { $('modeModal').classList.add('hidden'); startNav('sport'); };
+$('modeBalade').onclick = () => { $('modeModal').classList.add('hidden'); startNav('balade'); };
+$('modeModal').onclick = e => { if(e.target.id === 'modeModal') $('modeModal').classList.add('hidden'); };
 $('navStop').onclick = stopNav;
 
 
@@ -3571,7 +3744,7 @@ async function routeTour(base, t, target){
     }
     const j = await route(base, [start].concat(pts.map(p => p.ll), [start]));
     const r = j.routes[0];
-    const c = makeCandidate(r, r.geometry.coordinates, { kind:'boucle', brg:t.dir, places });
+    const c = makeCandidate(r, r.geometry.coordinates, { kind:'boucle', brg:t.dir, places, fromSugg:true });
     if(fits(c, target)) return c;
     if(!best || Math.abs(c.distance - target) < Math.abs(best.distance - target)) best = c;
     if(c.distance > target){   // trop long : on retire le lieu le moins intéressant (ou on réduit le détour)
@@ -5807,7 +5980,7 @@ window.addEventListener('resize', () => { if(tab === 'compte'){ syncCWide(); ren
 function cParkAll(){   // remet les éléments réutilisés à l'abri avant de vider la page
   const P = $('cfg');
   ['savedList', 'histBody', 'histClear'].forEach(id => P.appendChild($(id)));
-  P.querySelectorAll(':scope > section').length; document.querySelectorAll('#compte section.csec').forEach(x => P.appendChild(x));
+  P.querySelectorAll(':scope > section').length; document.querySelectorAll('#compte section.cset').forEach(x => P.appendChild(x));
 }
 function renderCMenu(){
   const menu = $('compte').querySelector('.cmenu'); if(!menu) return;
