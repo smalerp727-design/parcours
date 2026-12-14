@@ -6437,7 +6437,13 @@ function soFeedMenu(){
     m.appendChild(b);
   });
   $('social').appendChild(m); document.body.classList.add('so-menu');
-  setTimeout(() => document.addEventListener('click', function off(e){ if(!m.contains(e.target)){ m.remove(); document.body.classList.remove('so-menu'); } document.removeEventListener('click', off, true); }, true));
+  // Toute autre action (toucher ailleurs, faire défiler, glisser) referme le menu
+  const close = () => { m.remove(); document.body.classList.remove('so-menu'); document.removeEventListener('pointerdown', down, true); $('soBody').removeEventListener('scroll', close); window.removeEventListener('resize', close); };
+  const down = e => { if(m.contains(e.target)) return; if(btn.contains(e.target)){ document.addEventListener('click', ev => { if(btn.contains(ev.target)) ev.stopPropagation(); }, { capture:true, once:true }); } close(); };
+  document.addEventListener('pointerdown', down, true);
+  $('soBody').addEventListener('scroll', close, { passive:true });
+  window.addEventListener('resize', close);
+  m.querySelectorAll('button').forEach(x => { const go = x.onclick; x.onclick = e => { close(); go(e); }; });
 }
 // Pour toi : mélange popularité et fraîcheur ; Suivis : les personnes suivies (et toi), du plus récent au plus ancien
 function soFeedPosts(){
