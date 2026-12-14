@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0f766e" id="metaTheme">
 <meta name="mobile-web-app-capable" content="yes">
 <title>PARS-COURS</title>
@@ -600,7 +600,11 @@
   .somsg p{margin:0 !important;font-size:14px;line-height:1.4;word-wrap:break-word}
   .somsg .sofrom{display:block;font-size:11px;font-weight:700;color:var(--c)}
   .somsg .sot{display:block;font-size:10px;opacity:.7;text-align:right}
-  .soinp{display:flex;gap:8px;position:sticky;bottom:0;background:var(--n1);padding-top:6px}
+  .soinp{display:flex;gap:8px;position:sticky;bottom:0;background:var(--n1);padding-top:8px;margin-top:auto}
+  /* Discussion : la zone de saisie reste en bas de l'écran, et juste au-dessus du clavier quand il est ouvert */
+  body.so-chat #soBody{display:flex;flex-direction:column;gap:10px}
+  #soBody > .soinp{margin:auto auto 0}
+  body.so-chat #social{bottom:var(--kb, 0px)}
   .soinp input{flex:1;border:1px solid var(--bd);border-radius:999px;padding:10px 14px;font-size:15px;background:var(--bg);color:var(--tx)}
   .soinp .primary{width:46px;height:46px;border-radius:50%;padding:0;font-size:18px;flex:none}
   .sonew{display:flex;flex-direction:column;gap:8px}
@@ -6348,6 +6352,12 @@ function soNewPost(pre){
   box.appendChild(f);
   fill();
 }
+// Hauteur du clavier (navigateurs qui ne redimensionnent pas la page quand il s'ouvre)
+let soKeepKb = false;
+if(window.visualViewport){
+  const kb = () => document.documentElement.style.setProperty('--kb', Math.max(0, Math.round(window.innerHeight - visualViewport.height - visualViewport.offsetTop)) + 'px');
+  visualViewport.addEventListener('resize', kb); visualViewport.addEventListener('scroll', kb);
+}
 function soChat(c){
   soConv = c.id;
   document.body.classList.add('so-chat'); document.body.classList.remove('so-hide');
@@ -6369,10 +6379,12 @@ function soChat(c){
   inp.onsubmit = e => {
     e.preventDefault();
     const v = inp.querySelector('input').value.trim(); if(!v) return;
-    c.msgs.push({ from:'me', t:Date.now(), txt:v }); soSave(); soChat(c);
+    c.msgs.push({ from:'me', t:Date.now(), txt:v }); soSave(); soKeepKb = true; soChat(c);
   };
   box.appendChild(inp);
-  setTimeout(() => { list.scrollTop = list.scrollHeight; box.scrollTop = box.scrollHeight; inp.querySelector('input').focus({ preventScroll:true }); });
+  const field = inp.querySelector('input');
+  field.addEventListener('focus', () => setTimeout(() => { box.scrollTop = box.scrollHeight; }, 300));
+  setTimeout(() => { box.scrollTop = box.scrollHeight; if(WIDE.matches || soKeepKb) field.focus({ preventScroll:true }); soKeepKb = false; });
 }
 function soNewGroup(){
   const box = $('soBody'); box.innerHTML = '';
